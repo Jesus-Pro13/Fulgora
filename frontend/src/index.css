@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/*
+Fulgora palette (light theme). Every scale follows Tailwind's order: 50 is the
+lightest shade and 950 the darkest.
+  Menu        #09184D  -> --color-menu
+  Buttons     #7B5BF2  -> --color-brand-500
+  Titles      #2F2E2E  -> --color-ink-950
+  Info text   #808085  -> --color-ink-600
+  Background  #EDF2FA  -> --color-ink-100
+*/
+@theme {
+  --font-sans: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Top bar background and its hover shade. */
+  --color-menu: #09184d;
+  --color-menu-soft: #1a2a6c;
+
+  /* Button purple: 500 is the base; 100-400 are tints for chips and rings; 600-950 are darker shades for text on light backgrounds. */
+  --color-brand-100: #eeeafe;
+  --color-brand-200: #d8cefb;
+  --color-brand-300: #b9a8f8;
+  --color-brand-400: #9a82f5;
+  --color-brand-500: #7b5bf2;
+  --color-brand-600: #6a4ee6;
+  --color-brand-700: #5b41d6;
+  --color-brand-800: #4a33b8;
+  --color-brand-900: #2e1f7a;
+  --color-brand-950: #1f1450;
+  /* 3D bottom edge of purple buttons. */
+  --color-brand-edge: #5a3fd1;
+  /* Text drawn on top of purple buttons. */
+  --color-brand-ink: #ffffff;
+
+  /* Neutrals: 50 cards, 100 page background, 200-400 borders and dividers, 600 info text, 950 titles. */
+  --color-ink-50: #ffffff;
+  --color-ink-100: #edf2fa;
+  --color-ink-200: #e4e9f2;
+  --color-ink-300: #dbe1eb;
+  --color-ink-400: #c7ccd6;
+  --color-ink-500: #a0a0a6;
+  --color-ink-600: #808085;
+  --color-ink-700: #5f5f66;
+  --color-ink-800: #4b4b50;
+  --color-ink-900: #3a3a3d;
+  --color-ink-950: #2f2e2e;
+
+  /* Gold accent: stars, hints, mesh-current arrows and score badges. 700 is for text. */
+  --color-gold-400: #f2a900;
+  --color-gold-500: #d48f00;
+  --color-gold-700: #a86a00;
+
+  /* Wrong answers and empty bolts: 100 soft background, 500-600 fills, 700-800 text. */
+  --color-bad-100: #fde8ea;
+  --color-bad-500: #e5484d;
+  --color-bad-600: #d93a4e;
+  --color-bad-700: #c0283c;
+  --color-bad-800: #a32233;
+
+  --animate-pop: pop 320ms cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  --animate-rise: rise 260ms ease-out;
+  --animate-bob: bob 1.6s ease-in-out infinite;
+  --animate-shake: shake 380ms ease-in-out;
+
+  @keyframes pop {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes rise {
+    0% { transform: translateY(16px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, -6px); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ink-100 font-sans text-ink-900 antialiased;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  input,
+  select {
+    font-size: 16px; /* 16px keeps iOS Safari from zooming in on focus */
+  }
+}
+
+/* KaTeX formulas inherit the text color and scroll sideways instead of overflowing on narrow screens. */
+.tex .katex {
+  font-size: 1.08em;
+}
+.tex .katex-display {
+  margin: 0.25em 0;
+}
+/* Block formulas ($$...$$): one equation per row, left aligned. */
+.tex-block {
+  display: block;
+  overflow-x: auto;
+  padding: 0.15em 0;
+}
+.tex-block .katex-display {
+  text-align: left;
+  margin: 0.35em 0;
+}
+.tex-block .katex-display > .katex {
+  text-align: left;
+}
+
+/* Desktop map column: three units side by side, each at most 440px wide. */
+.unit-col {
+  width: min(calc((100vw - 4rem) / 3), 440px);
+}
+
+/* Large screens: raise the root font size, which scales every rem-based Tailwind size. */
+@media (min-width: 1600px) {
+  html {
+    font-size: 18px;
+  }
+}
+@media (min-width: 2200px) {
+  html {
+    font-size: 20px;
+  }
+}
+
+/* Phones in landscape (short viewport): the lesson header scrolls away instead of staying sticky. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .lesson-header {
+    position: static;
+  }
+}
+
+/* Thin scrollbar for the desktop map carousel. */
+.scroll-x {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-400) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
