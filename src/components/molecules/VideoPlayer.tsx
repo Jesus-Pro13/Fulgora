@@ -57,7 +57,6 @@ export default function VideoPlayer({ video }: { video: LevelVideo }) {
       </div>
 
       <p className="mt-3 text-sm text-ink-600">
-        {video.source} ·{' '}
         <a href={watchUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-700 underline underline-offset-2">
           Abrir en YouTube
         </a>

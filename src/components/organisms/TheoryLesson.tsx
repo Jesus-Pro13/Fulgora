@@ -62,7 +62,7 @@ export default function TheoryLesson({ level, onComplete }: TheoryLessonProps) {
               aria-selected={i === page}
               onClick={() => {
                 setPage(i);
-                setRevealed(i >= 2 ? theory.examples[i - 2]!.steps.length : 1);
+                setRevealed(i >= firstExample ? theory.examples[i - firstExample]!.steps.length : 1);
               }}
               className={[
                 'rounded-full border-2 px-4 py-1.5 text-sm font-extrabold transition',
@@ -94,24 +94,6 @@ export default function TheoryLesson({ level, onComplete }: TheoryLessonProps) {
                 ))}
               </ul>
             </div>
-            <div className="rounded-3xl border-2 border-ink-300 bg-ink-50 p-5">
-              <h2 className="flex items-center gap-2 font-extrabold text-ink-900">
-                <Icon name="list" className="size-5" /> Fuentes de este tema
-              </h2>
-              <ul className="mt-3 space-y-1.5 text-sm text-ink-700">
-                {theory.references.map((r) => (
-                  <li key={r.text}>
-                    {r.url ? (
-                      <a href={r.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800">
-                        {r.text}
-                      </a>
-                    ) : (
-                      r.text
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
           </section>
         )}
 
@@ -135,7 +117,6 @@ export default function TheoryLesson({ level, onComplete }: TheoryLessonProps) {
                     })}
                   </ul>
                 )}
-                {f.source && <p className="mt-2 text-xs text-ink-600">Fuente: {f.source}</p>}
               </article>
             ))}
           </section>
@@ -173,7 +154,6 @@ export default function TheoryLesson({ level, onComplete }: TheoryLessonProps) {
                 Resultado: <RichText text={example.result} />
               </p>
             )}
-            <p className="text-xs text-ink-600">Fuente: {example.source}</p>
           </section>
         )}
       </main>

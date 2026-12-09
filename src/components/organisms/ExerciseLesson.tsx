@@ -74,8 +74,6 @@ export default function ExerciseLesson({ exercise, index, total, readTime, onSta
     }
     //Every wrong answer costs one bolt; bolts carry over between exercises and levels.
     loseLife();
-    //The hint shows by itself after the first error, as the course rubric asks.
-    setHintShown(true);
     setMessage(res.message);
     setShake((s) => s + 1);
     if (answer.type === 'choice' && selected) setWrongOptions((w) => [...w, selected]);
@@ -254,7 +252,7 @@ export default function ExerciseLesson({ exercise, index, total, readTime, onSta
 
         {finished && (
           <div ref={procRef} className="mt-6 scroll-mt-24">
-            <ProcedurePanel steps={exercise.procedure} result={exercise.result} source={exercise.source} />
+            <ProcedurePanel steps={exercise.procedure} result={exercise.result} />
           </div>
         )}
       </main>
@@ -317,6 +315,13 @@ export default function ExerciseLesson({ exercise, index, total, readTime, onSta
             )}
             {status === 'wrong' && (
               <>
+                {!hintShown && (
+                  <Button style="secondary" fnClick={() => setHintShown(true)} full className="sm:w-auto">
+                    <span className="flex items-center justify-center gap-2">
+                      <Icon name="bulb" className="size-5" /> Ver pista
+                    </span>
+                  </Button>
+                )}
                 {noLives ? (
                   <Button style="secondary" fnClick={onExit} full className="sm:w-auto sm:min-w-36">
                     Volver al mapa

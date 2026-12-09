@@ -1,10 +1,10 @@
 import Icon from '../atoms/Icon';
 import RichText from '../atoms/RichText';
 
-type ProcedurePanelProps = { steps: string[]; result: string; source: string };
+type ProcedurePanelProps = { steps: string[]; result: string };
 
 //Correct procedure, shown step by step once an exercise is answered correctly.
-export default function ProcedurePanel({ steps, result, source }: ProcedurePanelProps) {
+export default function ProcedurePanel({ steps, result }: ProcedurePanelProps) {
   return (
     <section className="animate-rise rounded-3xl border-2 border-ink-300 bg-ink-50 p-5" aria-labelledby="proc-title">
       <h3 id="proc-title" className="flex items-center gap-2 text-lg font-extrabold text-ink-950">
@@ -24,7 +24,6 @@ export default function ProcedurePanel({ steps, result, source }: ProcedurePanel
       <p className="mt-4 rounded-2xl bg-brand-500/12 px-4 py-3 font-extrabold text-brand-800">
         Resultado: <RichText text={result} />
       </p>
-      <p className="mt-3 text-xs text-ink-600">Fuente: {source}</p>
     </section>
   );
 }
